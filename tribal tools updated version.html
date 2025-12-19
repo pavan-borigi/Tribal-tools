@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tribal Tools - Empowerment Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --earth-brown: #8B4513;
+            --forest-green: #228B22;
+            --sky-blue: #87CEEB;
+            --clay-red: #B22222;
+            --sun-yellow: #FFD700;
+            --cream: #F5F5DC;
+            --navy-blue: #0a1931;
+            --dark-blue: #1a2b4a;
+            --light-blue: #2d3b5a;
+            --text-light: #e6e6e6;
+            --text-lighter: #ffffff;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--navy-blue) 0%, #152642 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--dark-blue);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+
+        /* Navigation Styles */
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: var(--light-blue);
+            border-bottom: 3px solid var(--forest-green);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--sun-yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            color: var(--navy-blue);
+            font-size: 18px;
+        }
+
+        .nav-logo-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--text-lighter);
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            color: var(--text-lighter);
+            font-weight: 600;
+        }
+
+        .user-role {
+            color: var(--text-light);
+            font-size: 12px;
+        }
+
+        .logout-btn {
+            background: var(--clay-red);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #9a1b1b;
+            transform: translateY(-2px);
+        }
+
+        .main-nav {
+            display: flex;
+            background: var(--navy-blue);
+            padding: 0 40px;
+            border-bottom: 1px solid var(--light-blue);
+        }
+
+        .nav-item {
+            padding: 15px 25px;
+            color: var(--text-light);
+            text-decoration: none;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: var(--text-lighter);
+            border-bottom-color: var(--forest-green);
+            background: rgba(34, 139, 34, 0.1);
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            padding: 40px;
+            min-height: 500px;
+        }
+
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Chat History Section */
+        .chat-history-container {
+            background: var(--light-blue);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .chat-history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--forest-green);
+        }
+
+        .chat-history-title {
+            color: var(--text-lighter);
+            font-size: 24px;
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-action-btn {
+            background: var(--forest-green);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .chat-action-btn:hover {
+            background: #1e7a1e;
+        }
+
+        .chat-history-content {
+            background: var(--navy-blue);
+            border-radius: 10px;
+            padding: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--forest-green);
+        }
+
+        .user-message {
+            background: rgba(34, 139, 34, 0.1);
+            border-left-color: var(--forest-green);
+        }
+
+        .assistant-message {
+            background: rgba(26, 43, 74, 0.8);
+            border-left-color: var(--sky-blue);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .message-sender {
+            font-weight: 600;
+            color: var(--text-lighter);
+        }
+
+        .message-time {
+            color: var(--text-light);
+            font-size: 12px;
+        }
+
+        .message-content {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .message-code {
+            background: var(--dark-blue);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .chat-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .stat-card {
+            background: var(--navy-blue);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            color: var(--forest-green);
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 12px;
+        }
+
+        /* Dashboard Styles */
+        .dashboard-welcome {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .welcome-title {
+            font-size: 32px;
+            color: var(--text-lighter);
+            margin-bottom: 10px;
+        }
+
+        .welcome-subtitle {
+            color: var(--text-light);
+            font-size: 18px;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .module-card {
+            background: var(--light-blue);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--forest-green);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .module-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: var(--forest-green);
+        }
+
+        .module-title {
+            font-size: 20px;
+            color: var(--text-lighter);
+            margin-bottom: 10px;
+        }
+
+        .module-desc {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .module-stats {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-light);
+            font-size: 12px;
+            border-top: 1px solid #3a4a6a;
+            padding-top: 10px;
+        }
+
+        /* API Console */
+        .api-console {
+            background: var(--light-blue);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .console-header {
+            color: var(--text-lighter);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .console-output {
+            background: var(--navy-blue);
+            border-radius: 8px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 12px;
+            color: var(--text-light);
+            height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+
+        /* Authentication Styles */
+        .auth-container {
+            display: flex;
+            min-height: 80vh;
+        }
+
+        .welcome-section {
+            flex: 1;
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--earth-brown) 100%);
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M30,30 Q50,10 70,30 T90,50 T70,70 T50,90 T30,70 T10,50 T30,30 Z" fill="white"/></svg>');
+            background-size: 200px;
+        }
+
+        .auth-section {
+            flex: 1;
+            padding: 40px;
+            background: var(--dark-blue);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--sun-yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            color: var(--navy-blue);
+            font-size: 24px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text-lighter);
+        }
+
+        .form-toggle {
+            display: flex;
+            margin-bottom: 30px;
+            background: var(--light-blue);
+            border-radius: 50px;
+            padding: 5px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: none;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: var(--text-light);
+        }
+
+        .toggle-btn.active {
+            background: var(--forest-green);
+            color: white;
+        }
+
+        .form {
+            display: none;
+        }
+
+        .form.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--light-blue);
+            border: 2px solid #3a4a6a;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            color: var(--text-lighter);
+        }
+
+        input::placeholder {
+            color: #a0a8c0;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--forest-green);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(34, 139, 34, 0.2);
+            background: var(--light-blue);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--forest-green);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #1e7a1e;
+            transform: translateY(-2px);
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .forgot-password a {
+            color: var(--sky-blue);
+            text-decoration: none;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: #1a3a1a;
+            border-radius: 10px;
+            border: 2px solid var(--forest-green);
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .success-icon {
+            font-size: 48px;
+            color: var(--forest-green);
+            margin-bottom: 15px;
+        }
+
+        .success-title {
+            font-size: 24px;
+            color: var(--text-lighter);
+            margin-bottom: 10px;
+        }
+
+        .success-text {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .continue-btn {
+            background: var(--forest-green);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .auto-navigate-message {
+            background: #1a2b4a;
+            border: 1px solid var(--sky-blue);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .countdown {
+            font-weight: bold;
+            color: var(--forest-green);
+        }
+
+        @media (max-width: 768px) {
+            .auth-container {
+                flex-direction: column;
+            }
+            
+            .nav-header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .main-nav {
+                padding: 0 20px;
+                overflow-x: auto;
+            }
+
+            .chat-history-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Authentication Section -->
+    <div class="container" id="auth-container">
+        <div class="auth-container">
+            <div class="welcome-section">
+                <div class="logo">
+                    <div class="logo-icon">TT</div>
+                    <div class="logo-text">Tribal Tools</div>
+                </div>
+                
+                <h1>Empowering Tribal Communities</h1>
+                
+                <p class="welcome-text">
+                    Join our platform dedicated to improving healthcare, education, and livelihood 
+                    opportunities for tribal communities across India.
+                </p>
+                
+                <ul class="features">
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        Access to healthcare resources and telemedicine
+                    </li>
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        Educational materials and digital literacy programs
+                    </li>
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        Vocational training and skill development
+                    </li>
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        Community networking and resource sharing
+                    </li>
+                </ul>
+                
+                <div class="tribal-pattern"></div>
+            </div>
+            
+            <div class="auth-section">
+                <div class="auth-forms">
+                    <!-- Success Message -->
+                    <div class="success-message" id="success-message">
+                        <div class="success-icon">✓</div>
+                        <div class="success-title" id="success-title">Success!</div>
+                        <div class="success-text" id="success-text">Your account has been created successfully.</div>
+                        <button class="continue-btn" id="continue-btn">Continue to Dashboard</button>
+                    </div>
+
+                    <div class="form-toggle">
+                        <button class="toggle-btn active" id="login-toggle">Sign In</button>
+                        <button class="toggle-btn" id="signup-toggle">Sign Up</button>
+                    </div>
+                    
+                    <!-- Login Form -->
+                    <div class="form active" id="login-form">
+                        <form id="loginForm">
+                            <div class="form-group">
+                                <label for="login-email">Email or Username</label>
+                                <input type="text" id="login-email" placeholder="Enter your email or username" required>
+                                <div class="error-message" id="login-email-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" placeholder="Enter your password" required>
+                                <div class="error-message" id="login-password-error"></div>
+                            </div>
+                            
+                            <button type="submit" class="btn">Sign In</button>
+                            
+                            <div class="forgot-password">
+                                <a href="#" id="forgot-password-link">Forgot your password?</a>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Signup Form -->
+                    <div class="form" id="signup-form">
+                        <form id="signupForm">
+                            <div class="form-group">
+                                <label for="signup-name">Full Name</label>
+                                <input type="text" id="signup-name" placeholder="Enter your full name" required>
+                                <div class="error-message" id="signup-name-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-email">Email Address</label>
+                                <input type="email" id="signup-email" placeholder="Enter your email address" required>
+                                <div class="error-message" id="signup-email-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-username">Username</label>
+                                <input type="text" id="signup-username" placeholder="Choose a username" required>
+                                <div class="error-message" id="signup-username-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-community">Tribal Community</label>
+                                <select id="signup-community" required>
+                                    <option value="">Select your community</option>
+                                    <option value="gond">Gond</option>
+                                    <option value="bhil">Bhil</option>
+                                    <option value="santhal">Santhal</option>
+                                    <option value="munda">Munda</option>
+                                    <option value="oraon">Oraon</option>
+                                    <option value="khasi">Khasi</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <div class="error-message" id="signup-community-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-role">I am a:</label>
+                                <select id="signup-role" required>
+                                    <option value="">Select your role</option>
+                                    <option value="community-member">Community Member</option>
+                                    <option value="health-worker">Health Worker</option>
+                                    <option value="teacher">Teacher</option>
+                                    <option value="volunteer">Volunteer</option>
+                                    <option value="ngo-staff">NGO Staff</option>
+                                </select>
+                                <div class="error-message" id="signup-role-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-password">Password</label>
+                                <input type="password" id="signup-password" placeholder="Create a password" required>
+                                <div class="error-message" id="signup-password-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-confirm-password">Confirm Password</label>
+                                <input type="password" id="signup-confirm-password" placeholder="Confirm your password" required>
+                                <div class="error-message" id="signup-confirm-password-error"></div>
+                            </div>
+                            
+                            <button type="submit" class="btn">Create Account</button>
+                        </form>
+                    </div>
+
+                    <!-- Auto-navigate message -->
+                    <div class="auto-navigate-message" id="auto-navigate-message" style="display: none;">
+                        <p>Account created successfully! Redirecting to Sign In page in <span class="countdown" id="countdown">5</span> seconds...</p>
+                        <p><a href="#" id="manual-navigate-link" style="color: var(--sky-blue);">Click here</a> to go to Sign In immediately.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application (Initially Hidden) -->
+    <div class="container" id="app-container" style="display: none;">
+        <!-- Navigation Header -->
+        <div class="nav-header">
+            <div class="nav-logo">
+                <div class="nav-logo-icon">TT</div>
+                <div class="nav-logo-text">Tribal Tools</div>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <div class="user-name" id="user-name">Welcome, User!</div>
+                    <div class="user-role" id="user-role">Role: Community Member</div>
+                </div>
+                <button class="logout-btn" id="logout-btn">Logout</button>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <div class="main-nav">
+            <div class="nav-item active" data-page="dashboard">Dashboard</div>
+            <div class="nav-item" data-page="education">Education Portal</div>
+            <div class="nav-item" data-page="healthcare">Healthcare Services</div>
+            <div class="nav-item" data-page="vocational">Vocational Training</div>
+            <div class="nav-item" data-page="community">Community Hub</div>
+            <div class="nav-item" data-page="chat-history">Chat History</div>
+        </div>
+
+        <!-- Page Sections -->
+        <div class="page-section active" id="dashboard-page">
+            <div class="dashboard-welcome">
+                <h1 class="welcome-title" id="dashboard-welcome">Welcome back!</h1>
+                <p class="welcome-subtitle">Explore the tools and resources available for your community</p>
+            </div>
+
+            <div class="modules-grid">
+                <div class="module-card" data-page="education">
+                    <div class="module-icon">📚</div>
+                    <div class="module-title">Education Portal</div>
+                    <div class="module-desc">Access literacy programs, online courses, scholarship opportunities, and educational resources tailored for tribal communities.</div>
+                    <div class="module-stats">
+                        <span>📊 45 Courses Available</span>
+                        <span>👥 1,567 Students Enrolled</span>
+                    </div>
+                </div>
+
+                <div class="module-card" data-page="healthcare">
+                    <div class="module-icon">🏥</div>
+                    <div class="module-title">Healthcare Services</div>
+                    <div class="module-desc">Find mobile clinics, telemedicine services, health records, traditional medicine database, and preventive care resources.</div>
+                    <div class="module-stats">
+                        <span>📊 12 Mobile Clinics Active</span>
+                        <span>👥 2,345 Patients Served</span>
+                    </div>
+                </div>
+
+                <div class="module-card" data-page="vocational">
+                    <div class="module-icon">💼</div>
+                    <div class="module-title">Vocational Training</div>
+                    <div class="module-desc">Learn skills in agriculture, handicrafts, entrepreneurship, and connect with job opportunities and micro-enterprise support.</div>
+                    <div class="module-stats">
+                        <span>📊 15 Training Programs</span>
+                        <span>👥 892 Graduates</span>
+                    </div>
+                </div>
+
+                <div class="module-card" data-page="community">
+                    <div class="module-icon">🤝</div>
+                    <div class="module-title">Community Hub</div>
+                    <div class="module-desc">Connect with community events, share resources, participate in discussions, and access government schemes and support.</div>
+                    <div class="module-stats">
+                        <span>📊 23 Upcoming Events</span>
+                        <span>👥 4,892 Members</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="api-console">
+                <div class="console-header">Application Activity Log</div>
+                <div class="console-output" id="console-output">// Application logs will appear here...
+Welcome to Tribal Tools!
+Server: http://localhost:3000/api
+Database: MongoDB Atlas Connected
+Authentication: JWT Active
+Ready to serve your community...</div>
+            </div>
+        </div>
+
+        <!-- Chat History Section -->
+        <div class="page-section" id="chat-history-page">
+            <h1 class="welcome-title">Chat History & Project Documentation</h1>
+            <p class="welcome-subtitle">Complete conversation history and project development timeline</p>
+
+            <div class="chat-history-container">
+                <div class="chat-history-header">
+                    <h2 class="chat-history-title">Project Development Chat</h2>
+                    <div class="chat-actions">
+                        <button class="chat-action-btn" id="export-chat-btn">Export Chat</button>
+                        <button class="chat-action-btn" id="clear-chat-btn">Clear History</button>
+                        <button class="chat-action-btn" id="add-note-btn">Add Note</button>
+                    </div>
+                </div>
+
+                <div class="chat-history-content" id="chat-history-content">
+                    <!-- Chat messages will be dynamically added here -->
+                </div>
+
+                <div class="chat-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-messages">0</div>
+                        <div class="stat-label">Total Messages</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="user-messages">0</div>
+                        <div class="stat-label">Your Messages</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="assistant-messages">0</div>
+                        <div class="stat-label">Assistant Messages</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="code-blocks">0</div>
+                        <div class="stat-label">Code Blocks</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Other page sections (Education, Healthcare, etc.) would go here -->
+        <div class="page-section" id="education-page">
+            <h1 class="welcome-title">Education Portal</h1>
+            <p class="welcome-subtitle">Content would be here...</p>
+        </div>
+
+        <div class="page-section" id="healthcare-page">
+            <h1 class="welcome-title">Healthcare Services</h1>
+            <p class="welcome-subtitle">Content would be here...</p>
+        </div>
+
+        <div class="page-section" id="vocational-page">
+            <h1 class="welcome-title">Vocational Training</h1>
+            <p class="welcome-subtitle">Content would be here...</p>
+        </div>
+
+        <div class="page-section" id="community-page">
+            <h1 class="welcome-title">Community Hub</h1>
+            <p class="welcome-subtitle">Content would be here...</p>
+        </div>
+    </div>
+
+    <script>
+        // Chat History Management
+        class ChatHistory {
+            constructor() {
+                this.chatKey = 'tribalToolsChatHistory';
+                this.chats = this.loadChats();
+            }
+
+            loadChats() {
+                const stored = localStorage.getItem(this.chatKey);
+                return stored ? JSON.parse(stored) : [];
+            }
+
+            saveChats() {
+                localStorage.setItem(this.chatKey, JSON.stringify(this.chats));
+            }
+
+            addMessage(sender, content, timestamp = new Date()) {
+                const message = {
+                    id: Date.now(),
+                    sender,
+                    content,
+                    timestamp: timestamp.toISOString(),
+                    type: 'text'
+                };
+                
+                this.chats.push(message);
+                this.saveChats();
+                return message;
+            }
+
+            addCodeMessage(sender, code, language = 'html', timestamp = new Date()) {
+                const message = {
+                    id: Date.now(),
+                    sender,
+                    content: code,
+                    language,
+                    timestamp: timestamp.toISOString(),
+                    type: 'code'
+                };
+                
+                this.chats.push(message);
+                this.saveChats();
+                return message;
+            }
+
+            clearHistory() {
+                this.chats = [];
+                this.saveChats();
+            }
+
+            getStats() {
+                const total = this.chats.length;
+                const userMessages = this.chats.filter(chat => chat.sender === 'user').length;
+                const assistantMessages = this.chats.filter(chat => chat.sender === 'assistant').length;
+                const codeBlocks = this.chats.filter(chat => chat.type === 'code').length;
+                
+                return { total, userMessages, assistantMessages, codeBlocks };
+            }
+
+            exportChat() {
+                const chatData = {
+                    exportDate: new Date().toISOString(),
+                    totalMessages: this.chats.length,
+                    chats: this.chats
+                };
+                
+                const dataStr = JSON.stringify(chatData, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                
+                const url = URL.createObjectURL(dataBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `tribal-tools-chat-history-${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        // Backend API Simulation
+        class TribalToolsBackend {
+            constructor() {
+                this.baseURL = 'http://localhost:3000/api';
+                this.users = JSON.parse(localStorage.getItem('tribalToolsUsers')) || [];
+                this.currentUser = null;
+                this.console = document.getElementById('console-output');
+                this.chatHistory = new ChatHistory();
+                this.loadCurrentUser();
+            }
+
+            loadCurrentUser() {
+                const storedUser = localStorage.getItem('currentUser');
+                if (storedUser) {
+                    this.currentUser = JSON.parse(storedUser);
+                }
+            }
+
+            log(message) {
+                const timestamp = new Date().toLocaleTimeString();
+                this.console.innerHTML += `\n[${timestamp}] ${message}`;
+                this.console.scrollTop = this.console.scrollHeight;
+            }
+
+            // Simulate API delay
+            async delay(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
+
+            // User Registration
+            async register(userData) {
+                this.log(`POST /api/auth/register - Processing registration for: ${userData.email}`);
+                await this.delay(1500);
+
+                // Check if user already exists
+                const existingUser = this.users.find(u => u.email === userData.email || u.username === userData.username);
+                if (existingUser) {
+                    this.log(`❌ Registration failed - User already exists`);
+                    throw new Error('User with this email or username already exists');
+                }
+
+                // Create new user
+                const newUser = {
+                    _id: 'user_' + Date.now(),
+                    ...userData,
+                    createdAt: new Date().toISOString(),
+                    isVerified: false,
+                    lastLogin: null
+                };
+
+                this.users.push(newUser);
+                localStorage.setItem('tribalToolsUsers', JSON.stringify(this.users));
+                
+                this.log(`✅ User registered successfully: ${newUser.email}`);
+                this.log(`📊 Database updated - Total users: ${this.users.length}`);
+                
+                return {
+                    success: true,
+                    message: 'User registered successfully',
+                    user: {
+                        id: newUser._id,
+                        name: newUser.name,
+                        email: newUser.email,
+                        role: newUser.role,
+                        tribalCommunity: newUser.tribalCommunity
+                    },
+                    token: this.generateToken(newUser)
+                };
+            }
+
+            // User Login
+            async login(identifier, password) {
+                this.log(`POST /api/auth/login - Attempting login for: ${identifier}`);
+                await this.delay(1200);
+
+                const user = this.users.find(u => 
+                    u.email === identifier || u.username === identifier
+                );
+
+                if (!user) {
+                    this.log(`❌ Login failed - User not found`);
+                    throw new Error('User not found');
+                }
+
+                if (user.password !== password) {
+                    this.log(`❌ Login failed - Invalid password`);
+                    throw new Error('Invalid password');
+                }
+
+                // Update last login
+                user.lastLogin = new Date().toISOString();
+                localStorage.setItem('tribalToolsUsers', JSON.stringify(this.users));
+
+                // Set current user
+                this.currentUser = {
+                    id: user._id,
+                    name: user.name,
+                    email: user.email,
+                    role: user.role,
+                    tribalCommunity: user.tribalCommunity
+                };
+                
+                localStorage.setItem('currentUser', JSON.stringify(this.currentUser));
+
+                this.log(`✅ Login successful for: ${user.email}`);
+                this.log(`🔑 Token generated for user: ${user._id}`);
+
+                return {
+                    success: true,
+                    message: 'Login successful',
+                    user: this.currentUser,
+                    token: this.generateToken(user)
+                };
+            }
+
+            // Logout user
+            logout() {
+                if (this.currentUser) {
+                    this.log(`👋 User logged out: ${this.currentUser.name}`);
+                    this.currentUser = null;
+                    localStorage.removeItem('currentUser');
+                    localStorage.removeItem('authToken');
+                    return true;
+                }
+                return false;
+            }
+
+            // Generate JWT Token (simulated)
+            generateToken(user) {
+                const tokenData = {
+                    userId: user._id,
+                    role: user.role,
+                    tribalCommunity: user.tribalCommunity,
+                    permissions: this.getPermissions(user.role)
+                };
+                return btoa(JSON.stringify(tokenData)) + '.' + Date.now();
+            }
+
+            // Get user permissions based on role
+            getPermissions(role) {
+                const permissions = {
+                    'community-member': ['read:own_profile', 'update:own_profile', 'read:events', 'register:events'],
+                    'health-worker': ['read:health_records', 'write:health_records', 'access:mobile_clinic'],
+                    'teacher': ['create:courses', 'manage:students', 'upload:materials'],
+                    'volunteer': ['read:events', 'register:events', 'access:community_hub'],
+                    'ngo-staff': ['read:reports', 'manage:events', 'access:analytics'],
+                    'admin': ['all']
+                };
+                return permissions[role] || permissions['community-member'];
+            }
+        }
+
+        // Initialize backend
+        const backend = new TribalToolsBackend();
+
+        // DOM Elements
+        const authContainer = document.getElementById('auth-container');
+        const appContainer = document.getElementById('app-container');
+        const loginToggle = document.getElementById('login-toggle');
+        const signupToggle = document.getElementById('signup-toggle');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const successMessage = document.getElementById('success-message');
+        const logoutBtn = document.getElementById('logout-btn');
+        const userName = document.getElementById('user-name');
+        const userRole = document.getElementById('user-role');
+        const dashboardWelcome = document.getElementById('dashboard-welcome');
+
+        // Navigation Elements
+        const navItems = document.querySelectorAll('.nav-item');
+        const pageSections = document.querySelectorAll('.page-section');
+        const moduleCards = document.querySelectorAll('.module-card');
+
+        // Chat History Elements
+        const chatHistoryContent = document.getElementById('chat-history-content');
+        const exportChatBtn = document.getElementById('export-chat-btn');
+        const clearChatBtn = document.getElementById('clear-chat-btn');
+        const addNoteBtn = document.getElementById('add-note-btn');
+        const totalMessagesEl = document.getElementById('total-messages');
+        const userMessagesEl = document.getElementById('user-messages');
+        const assistantMessagesEl = document.getElementById('assistant-messages');
+        const codeBlocksEl = document.getElementById('code-blocks');
+
+        // Initialize with sample chat data if empty
+        if (backend.chatHistory.chats.length === 0) {
+            initializeSampleChat();
+        }
+
+        // Check if user is already logged in
+        if (backend.currentUser) {
+            showApplication();
+            renderChatHistory();
+        }
+
+        // Toggle between login and signup forms
+        loginToggle.addEventListener('click', () => {
+            loginToggle.classList.add('active');
+            signupToggle.classList.remove('active');
+            loginForm.classList.add('active');
+            signupForm.classList.remove('active');
+            hideSuccess();
+        });
+        
+        signupToggle.addEventListener('click', () => {
+            signupToggle.classList.add('active');
+            loginToggle.classList.remove('active');
+            signupForm.classList.add('active');
+            loginForm.classList.remove('active');
+            hideSuccess();
+        });
+
+        // Login form submission
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const identifier = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            try {
+                const result = await backend.login(identifier, password);
+                
+                // Store user session
+                localStorage.setItem('currentUser', JSON.stringify(result.user));
+                localStorage.setItem('authToken', result.token);
+                
+                backend.log(`🎉 Login successful! Loading application...`);
+                
+                // Show application
+                showApplication();
+                renderChatHistory();
+                
+            } catch (error) {
+                backend.log(`❌ Login error: ${error.message}`);
+                alert(`Login failed: ${error.message}`);
+            }
+        });
+
+        // Signup form submission
+        document.getElementById('signupForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const userData = {
+                name: document.getElementById('signup-name').value,
+                email: document.getElementById('signup-email').value,
+                username: document.getElementById('signup-username').value,
+                tribalCommunity: document.getElementById('signup-community').value,
+                role: document.getElementById('signup-role').value,
+                password: document.getElementById('signup-password').value,
+                profile: {
+                    fullName: document.getElementById('signup-name').value,
+                    tribalCommunity: document.getElementById('signup-community').value
+                }
+            };
+
+            // Confirm password validation
+            const confirmPassword = document.getElementById('signup-confirm-password').value;
+            if (userData.password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+
+            try {
+                const result = await backend.register(userData);
+                
+                backend.log(`🎉 Registration successful! Token: ${result.token.substring(0, 20)}...`);
+                
+                // Show success message
+                showSuccess('Account Created Successfully!', `Welcome to Tribal Tools, ${userData.name}! Your account has been created.`);
+                
+                // Auto-navigate to login after delay
+                setTimeout(() => {
+                    loginToggle.click();
+                    document.getElementById('signupForm').reset();
+                }, 3000);
+                
+            } catch (error) {
+                backend.log(`❌ Registration error: ${error.message}`);
+                alert(`Registration failed: ${error.message}`);
+            }
+        });
+
+        // Logout functionality
+        logoutBtn.addEventListener('click', function() {
+            if (backend.logout()) {
+                // Hide application and show auth
+                appContainer.style.display = 'none';
+                authContainer.style.display = 'block';
+                
+                // Reset forms
+                document.getElementById('loginForm').reset();
+                document.getElementById('signupForm').reset();
+                
+                // Show login form by default
+                loginToggle.click();
+                
+                backend.log(`✅ Logout successful - Session cleared`);
+            } else {
+                backend.log(`❌ No user session found to logout`);
+            }
+        });
+
+        // Navigation functionality
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const pageId = this.getAttribute('data-page');
+                
+                // Update active nav item
+                navItems.forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show corresponding page
+                pageSections.forEach(section => section.classList.remove('active'));
+                document.getElementById(`${pageId}-page`).classList.add('active');
+                
+                if (pageId === 'chat-history') {
+                    renderChatHistory();
+                }
+                
+                backend.log(`📍 Navigation: ${formatPageName(pageId)}`);
+            });
+        });
+
+        // Module card navigation
+        moduleCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const pageId = this.getAttribute('data-page');
+                
+                // Update active nav item
+                navItems.forEach(nav => nav.classList.remove('active'));
+                document.querySelector(`.nav-item[data-page="${pageId}"]`).classList.add('active');
+                
+                // Show corresponding page
+                pageSections.forEach(section => section.classList.remove('active'));
+                document.getElementById(`${pageId}-page`).classList.add('active');
+                
+                backend.log(`📍 Navigation: ${formatPageName(pageId)} from dashboard`);
+            });
+        });
+
+        // Chat History functionality
+        exportChatBtn.addEventListener('click', function() {
+            backend.chatHistory.exportChat();
+            backend.log(`💾 Chat history exported successfully`);
+            alert('Chat history exported successfully!');
+        });
+
+        clearChatBtn.addEventListener('click', function() {
+            if (confirm('Are you sure you want to clear all chat history? This action cannot be undone.')) {
+                backend.chatHistory.clearHistory();
+                renderChatHistory();
+                backend.log(`🗑️ Chat history cleared`);
+                alert('Chat history cleared successfully!');
+            }
+        });
+
+        addNoteBtn.addEventListener('click', function() {
+            const note = prompt('Enter your note:');
+            if (note) {
+                backend.chatHistory.addMessage('user', `📝 Note: ${note}`);
+                renderChatHistory();
+                backend.log(`📝 Note added to chat history`);
+            }
+        });
+
+        // Helper functions
+        function showApplication() {
+            authContainer.style.display = 'none';
+            appContainer.style.display = 'block';
+            
+            // Update user info
+            const user = backend.currentUser;
+            userName.textContent = `Welcome, ${user.name}!`;
+            userRole.textContent = `Role: ${formatRole(user.role)} | Tribe: ${formatTribe(user.tribalCommunity)}`;
+            dashboardWelcome.textContent = `Welcome back, ${user.name}!`;
+            
+            backend.log(`🚀 Application loaded for ${user.name}`);
+            backend.log(`📊 User role: ${user.role}, Community: ${user.tribalCommunity}`);
+        }
+
+        function renderChatHistory() {
+            const chats = backend.chatHistory.chats;
+            chatHistoryContent.innerHTML = '';
+            
+            if (chats.length === 0) {
+                chatHistoryContent.innerHTML = '<div class="chat-message"><div class="message-content">No chat history yet. Start a conversation to see it here!</div></div>';
+                return;
+            }
+            
+            chats.forEach(chat => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `chat-message ${chat.sender === 'user' ? 'user-message' : 'assistant-message'}`;
+                
+                const time = new Date(chat.timestamp).toLocaleString();
+                
+                let contentHTML = '';
+                if (chat.type === 'code') {
+                    contentHTML = `
+                        <div class="message-code">${chat.content}</div>
+                    `;
+                } else {
+                    contentHTML = `<div class="message-content">${chat.content}</div>`;
+                }
+                
+                messageDiv.innerHTML = `
+                    <div class="message-header">
+                        <div class="message-sender">${chat.sender === 'user' ? 'You' : 'Tribal Tools Assistant'}</div>
+                        <div class="message-time">${time}</div>
+                    </div>
+                    ${contentHTML}
+                `;
+                
+                chatHistoryContent.appendChild(messageDiv);
+            });
+            
+            // Scroll to bottom
+            chatHistoryContent.scrollTop = chatHistoryContent.scrollHeight;
+            
+            // Update stats
+            updateChatStats();
+        }
+
+        function updateChatStats() {
+            const stats = backend.chatHistory.getStats();
+            totalMessagesEl.textContent = stats.total;
+            userMessagesEl.textContent = stats.userMessages;
+            assistantMessagesEl.textContent = stats.assistantMessages;
+            codeBlocksEl.textContent = stats.codeBlocks;
+        }
+
+        function initializeSampleChat() {
+            // Add sample conversation to demonstrate the feature
+            const sampleMessages = [
+                {
+                    sender: 'user',
+                    content: 'I want to create a web application for tribal community development with healthcare and education features.',
+                    timestamp: new Date(Date.now() - 3600000).toISOString()
+                },
+                {
+                    sender: 'assistant', 
+                    content: 'That\'s a wonderful initiative! I can help you build a comprehensive Tribal Tools platform. Let me start by creating the authentication system and basic structure.',
+                    timestamp: new Date(Date.now() - 3500000).toISOString()
+                },
+                {
+                    sender: 'assistant',
+                    type: 'code',
+                    content: `// Tribal Tools - Authentication System
+function setupAuthentication() {
+    // User registration and login system
+    // JWT token management
+    // Role-based access control
+}`,
+                    timestamp: new Date(Date.now() - 3400000).toISOString()
+                },
+                {
+                    sender: 'user',
+                    content: 'Can you add healthcare modules like mobile clinics and telemedicine?',
+                    timestamp: new Date(Date.now() - 3200000).toISOString()
+                },
+                {
+                    sender: 'assistant',
+                    content: 'Absolutely! I\'ll implement healthcare modules including mobile clinic scheduling, health records, telemedicine, and traditional medicine integration.',
+                    timestamp: new Date(Date.now() - 3100000).toISOString()
+                }
+            ];
+
+            sampleMessages.forEach(msg => {
+                if (msg.type === 'code') {
+                    backend.chatHistory.addCodeMessage(msg.sender, msg.content, 'javascript', new Date(msg.timestamp));
+                } else {
+                    backend.chatHistory.addMessage(msg.sender, msg.content, new Date(msg.timestamp));
+                }
+            });
+        }
+
+        function showSuccess(title, text) {
+            document.getElementById('success-title').textContent = title;
+            document.getElementById('success-text').textContent = text;
+            successMessage.style.display = 'block';
+            loginForm.style.display = 'none';
+            signupForm.style.display = 'none';
+            document.querySelector('.form-toggle').style.display = 'none';
+        }
+
+        function hideSuccess() {
+            successMessage.style.display = 'none';
+            document.querySelector('.form-toggle').style.display = 'flex';
+        }
+
+        function formatRole(role) {
+            return role.split('-').map(word => 
+                word.charAt(0).toUpperCase() + word.slice(1)
+            ).join(' ');
+        }
+
+        function formatTribe(tribe) {
+            return tribe.charAt(0).toUpperCase() + tribe.slice(1) + ' Tribe';
+        }
+
+        function formatPageName(pageId) {
+            const names = {
+                'dashboard': 'Dashboard',
+                'education': 'Education Portal',
+                'healthcare': 'Healthcare Services',
+                'vocational': 'Vocational Training',
+                'community': 'Community Hub',
+                'chat-history': 'Chat History'
+            };
+            return names[pageId] || pageId;
+        }
+
+        // Continue button handler
+        document.getElementById('continue-btn').addEventListener('click', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                showApplication();
+                renderChatHistory();
+            }
+        });
+    </script>
+</body>
+</html>
